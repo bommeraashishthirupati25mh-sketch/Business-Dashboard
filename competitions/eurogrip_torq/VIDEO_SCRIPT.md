@@ -11,6 +11,7 @@ recording you beside the one-slider on a laptop screen, is enough. About 280 wor
 ---
 
 **[0:00–0:15] Hook**
+*(Optional credibility line, 5 s: "I spent two and a half years at FCB Kinnect building influencer programmes for brands including CEAT and TVS, so I know how informal advocates are won.")*
 When a two-wheeler rider needs a new tyre, they rarely choose it themselves. They ask their mechanic.
 Eurogrip's own research says mechanics know the brand, but they don't stock it or recommend it enough.
 So the gap is not awareness. It's conversion.
