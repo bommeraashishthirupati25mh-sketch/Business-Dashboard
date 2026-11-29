@@ -1,101 +1,122 @@
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from slidekit import *
 from pptx.util import Inches as I, Pt
+ICON = os.path.join(HERE, "..", "tools", "icons")
+def ic(name, color): return os.path.join(ICON, f"{name}_{color}.png")
 
-NAVY, ORANGE, INK, MUTED, LIGHT, LINE = "0B2545", "F26A1B", "1F2937", "5B6472", "F3F5F8", "D9DEE5"
+NAVY, YEL, INK, MUTED, BG, CARD, LINE = "0B1F3A", "FFC20E", "16202E", "5E6B7D", "F2F4F8", "FFFFFF", "DCE1E8"
 prs = new_deck(); s = blank(prs)
+box(s, 0, 0, W, H, fill=BG)
 
-# Header band
-box(s, 0, 0, W, I(1.05), fill=NAVY)
-text(s, I(0.4), I(0.12), I(10.6), I(0.5), [[("EUROGRIP PIT CREW", {"bold": True, "size": 24, "color": "FFFFFF"}),
-     ("   Tools-first, status-led advocacy for India's 2W mechanics", {"size": 15, "color": "C9D6E8"})]])
-text(s, I(0.4), I(0.6), I(10.8), I(0.4), "Case 4 · Mechanic & puncture-shop advocacy ecosystem · Domestic two-wheeler market",
-     size=11, color="9FB3CC")
-box(s, I(11.35), I(0.25), I(1.6), I(0.55), fill=ORANGE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.25)
-text(s, I(11.35), I(0.25), I(1.6), I(0.55), "Executive Summary", size=11, bold=True, color="FFFFFF",
-     align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+def icon_circle(x, y, d, name, circle=YEL, color=NAVY, pad=0.24):
+    box(s, x, y, d, d, fill=circle, shape=MSO_SHAPE.OVAL)
+    p = d * pad
+    s.shapes.add_picture(ic(name, color), int(x + p), int(y + p), int(d - 2 * p), int(d - 2 * p))
 
-top = I(1.25); colh = I(4.55)
-def col(x, w, title, num):
-    box(s, x, top, w, colh, fill=LIGHT)
-    box(s, x, top, w, I(0.06), fill=ORANGE)
-    text(s, x + I(0.15), top + I(0.12), w - I(0.3), I(0.35),
-         [[(num + "  ", {"bold": True, "color": ORANGE, "size": 13}), (title, {"bold": True, "color": NAVY, "size": 13})]])
+# ================= LEFT PANEL (dark) =================
+LW = I(4.35)
+box(s, 0, 0, LW, H, fill=NAVY)
+text(s, I(0.5), I(0.45), I(3.6), I(0.3), "TVS EUROGRIP · TORQ 4.0 · CASE 4", size=11, bold=True, color=YEL)
+text(s, I(0.5), I(0.8), I(3.6), I(0.9), "Pit Crew", size=44, bold=True, color="FFFFFF")
+text(s, I(0.5), I(1.65), I(3.5), I(0.9), "Turning India's tyre mechanics into Eurogrip's most loyal advocates",
+     size=15, color="C8D3E3", spacing=1.1)
 
-# Column 1: insight -> design principles
-x1, w1 = I(0.4), I(3.75)
-col(x1, w1, "What the brand-track tells us", "01")
-text(s, x1 + I(0.15), top + I(0.55), w1 - I(0.3), I(2.3), bullets([
-    [("Awareness is fine, stocking lags. ", {"bold": True}), ("The gap is conversion, not reach.", {})],
-    [("Tools > cash. ", {"bold": True}), ("Functional support now tops mechanics' wish-list, ahead of cash and price incentives.", {})],
-    [("Status matters more. ", {"bold": True}), ("Boards, uniforms and merchandise are rising fast in preference.", {})],
-    [("Advocacy ≠ inventory. ", {"bold": True}), ("Some non-stockists already recommend Eurogrip.", {})],
-], size=10.5), para_space=5)
-box(s, x1 + I(0.15), top + I(2.72), w1 - I(0.3), I(1.68), fill="FFFFFF", line=LINE)
-text(s, x1 + I(0.25), top + I(2.78), w1 - I(0.5), I(1.6), [
-    [("Design principles", {"bold": True, "color": ORANGE, "size": 10.5})],
-    [("1. Reward in assets that raise a mechanic's earnings, not one-off cash.", {"size": 10})],
-    [("2. Pay for every recommendation, whether or not the shop stocks.", {"size": 10})],
-    [("3. Make status visible to the mechanic's own customers.", {"size": 10})],
-], para_space=2)
+# the gap funnel
+text(s, I(0.5), I(2.75), I(3.6), I(0.3), "THE GAP WE CLOSE", size=10.5, bold=True, color=YEL)
+fun = [("Aware of Eurogrip", 3.35, "33507A", "FFFFFF"), ("Stock Eurogrip", 2.75, "33507A", "FFFFFF"),
+       ("Recommend Eurogrip", 2.25, YEL, NAVY)]
+fy = I(3.1)
+for lbl, wv, fc, tc in fun:
+    box(s, I(0.5), fy, I(wv), I(0.42), fill=fc, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.18)
+    text(s, I(0.62), fy, I(wv) - I(0.1), I(0.42), lbl, size=12, bold=True, color=tc, anchor=MSO_ANCHOR.MIDDLE)
+    fy += I(0.5)
+text(s, I(0.5), I(4.62), I(3.5), I(0.6), "Mechanics know the brand. Stocking and recommendation lag behind (Eurogrip brand-track).",
+     size=11, color="9FB0C8", spacing=1.08)
 
-# Column 2: the programme
-x2, w2 = I(4.3), I(4.85)
-col(x2, w2, "The programme: Join → Earn → Rise", "02")
-rows = [
-    ("JOIN", "Free in 2 minutes on WhatsApp, or via the nearest Eurogrip dealer. Starter kit: tyre-lever set, valve tool, tubeless plug kit, Pit Crew apron and shop board."),
-    ("EARN", "A QR code on every Eurogrip tyre's warranty label. Scanning at fitment earns tool credits. Non-stockists earn a referral credit when a rider registers the warranty with their Crew code."),
-    ("REDEEM", "Credits buy only tools: bead breaker, nitrogen inflator, compressor. No cash, so the reward compounds into the mechanic's business."),
-    ("RISE", "Bronze, Silver, Gold Master tiers on a rolling 6 months. Gold gets an illuminated sign, a uniform, Eurogrip tubeless and EV-tyre certification, and a 'Find a Pit Crew' listing on Google Maps and eurogriptyres.com that sends riders to the shop."),
-]
-yy = top + I(0.55)
-for tag, body in rows:
-    box(s, x2 + I(0.15), yy, I(0.95), I(0.82), fill=NAVY, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.12)
-    text(s, x2 + I(0.15), yy, I(0.95), I(0.82), tag, size=11, bold=True, color="FFFFFF",
-         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, x2 + I(1.18), yy - I(0.02), w2 - I(1.35), I(0.88), body, size=9.5, anchor=MSO_ANCHOR.MIDDLE, spacing=1.02)
-    yy += I(0.97)
+# big stats
+for i, (num, lab) in enumerate([("₹10 cr", "Year-1 cost, within the 1.5–2% budget"), ("1.5 lakh", "mechanics enrolled by Year 3")]):
+    y = I(5.45) + i * I(0.95)
+    text(s, I(0.5), y, I(1.9), I(0.6), num, size=30, bold=True, color=YEL, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, I(2.35), y + I(0.05), I(1.85), I(0.55), lab, size=11, color="C8D3E3", anchor=MSO_ANCHOR.MIDDLE, spacing=1.05)
 
-# Column 3: scale, budget, measurement
-x3, w3 = I(9.3), I(3.63)
-col(x3, w3, "Scale, cost & proof", "03")
-budget = [("Starter kits · 40k × ₹1,200", "₹4.8 cr"), ("Tool-credit pool (paid per tyre)", "₹2.5 cr"),
-          ("WhatsApp bot, QR & data", "₹1.0 cr"), ("Dealer-led fitter meets", "₹1.2 cr"),
-          ("Certification & Gold events", "₹0.5 cr")]
-yy = top + I(0.55)
-text(s, x3 + I(0.15), yy, w3 - I(0.3), I(0.45), "Year-1 cost: ₹10 cr, inside the 1.5–2% BU budget*", size=10, bold=True, color=NAVY)
-yy += I(0.5)
-for k, v in budget:
-    text(s, x3 + I(0.15), yy, I(2.55), I(0.25), k, size=9.5)
-    text(s, x3 + I(2.6), yy, I(0.9), I(0.25), v, size=9.5, bold=True, align=PP_ALIGN.RIGHT)
-    yy += I(0.25)
-box(s, x3 + I(0.15), yy + I(0.05), w3 - I(0.3), Emu(9000), fill=LINE)
-text(s, x3 + I(0.15), yy + I(0.12), w3 - I(0.3), I(0.3), "Measured every quarter", size=10, bold=True, color=NAVY)
-text(s, x3 + I(0.15), yy + I(0.42), w3 - I(0.3), I(1.5), bullets([
-    "Scans per mechanic per month, and 90-day active rate",
-    "Non-stockist to stockist conversion",
-    "Cost per incremental tyre vs. the credit paid",
-    "Share of mechanics recommending, from the brand-track",
-], size=9.5), para_space=2)
+# ================= RIGHT AREA =================
+RX = I(4.75); RW = W - RX - I(0.45)
+# insights row
+text(s, RX, I(0.38), RW, I(0.35), "Built on three brand-track insights", size=13, bold=True, color=NAVY, margin=0)
+ins = [("FaToolbox", "Tools beat cash", "Now ranked above cash incentives"),
+       ("FaCrown", "Status is rising", "Boards and uniforms gaining fast"),
+       ("FaHandshake", "Advocacy ≠ stock", "Non-stockists already recommend us")]
+cw = (RW - I(0.3)) / 3
+for i, (n, t, b) in enumerate(ins):
+    x = RX + i * (cw + I(0.15))
+    box(s, x, I(0.82), cw, I(0.95), fill=CARD, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.08)
+    icon_circle(x + I(0.15), I(0.98), I(0.62), n, circle=NAVY, color="FFFFFF")
+    text(s, x + I(0.88), I(0.9), cw - I(0.98), I(0.8),
+         [[(t, {"bold": True, "size": 12.5, "color": NAVY})], [(b, {"size": 10.5, "color": MUTED})]], spacing=1.02,
+         anchor=MSO_ANCHOR.MIDDLE)
 
-# Bottom rollout strip
-by = I(5.95)
-box(s, I(0.4), by, I(12.53), I(0.85), fill="FFFFFF", line=LINE)
-text(s, I(0.55), by + I(0.06), I(1.4), I(0.75), "Rollout", size=12, bold=True, color=ORANGE, anchor=MSO_ANCHOR.MIDDLE)
-phases = [("Q1–Q2 · Pilot", "3 states, 50 dealer clusters, 5k mechanics. Tune credit rates using A/B test vs. control."),
-          ("Q3–Q4 · Scale", "40k mechanics in the top 200 towns, recruited through dealer catchments."),
-          ("Year 3 · National", "1.5 lakh mechanics. Castrol reached a similar scale (1.5 lakh mechanics and retailers) digitally.")]
-px = I(1.75)
-for t, b in phases:
-    text(s, px, by + I(0.08), I(3.7), I(0.75), [[(t, {"bold": True, "color": NAVY, "size": 10.5})], [(b, {"size": 9.5})]], spacing=1.02)
-    px += I(3.75)
+# programme flow
+text(s, RX, I(2.0), RW, I(0.35), "How Pit Crew works: one loop, four steps", size=13, bold=True, color=NAVY, margin=0)
+steps = [("FaWhatsapp", "JOIN", "2-minute WhatsApp sign-up via the dealer. Free tool kit and shop board."),
+         ("FaQrcode", "EARN", "Scan the QR on every tyre fitted. Non-stockists earn via the rider's warranty code."),
+         ("FaScrewdriverWrench", "REDEEM", "Credits buy tools only (bead breaker, inflator, compressor), never cash."),
+         ("FaCrown", "RISE", "Bronze → Gold tiers. Gold shops go on our 'Find a Pit Crew' map.")]
+gap = I(0.32); sw = (RW - 3 * gap) / 4; sy = I(2.38); sh = I(2.32)
+for i, (n, t, b) in enumerate(steps):
+    x = RX + i * (sw + gap)
+    box(s, x, sy, sw, sh, fill=CARD, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.07)
+    icon_circle(x + I(0.18), sy + I(0.18), I(0.62), n)
+    text(s, x + I(0.9), sy + I(0.18), sw - I(1.0), I(0.62), f"0{i+1}", size=20, bold=True, color=LINE, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.RIGHT)
+    text(s, x + I(0.18), sy + I(0.88), sw - I(0.3), I(0.35), t, size=15, bold=True, color=NAVY, margin=0)
+    text(s, x + I(0.18), sy + I(1.25), sw - I(0.3), sh - I(1.3), b, size=11, color=INK, spacing=1.08, margin=0)
+    if i < 3:
+        s.shapes.add_picture(ic("FaArrowRight", "FFC20E"), int(x + sw + I(0.05)), int(sy + sh / 2 - I(0.11)), int(I(0.22)), int(I(0.22)))
 
-text(s, I(0.4), I(6.88), I(12.5), I(0.5),
-     "*Budget basis: TVS Srichakra FY26 operating revenue ≈ ₹3,390 cr (sum of quarterly results). Domestic 2W replacement assumed at ~40% (≈₹1,350 cr), "
-     "so 1.5–2% gives ₹20–27 cr, of which this programme takes ₹10 cr. Universe: ~1.15 lakh motorcycle repair shops in location datasets (Ken Research) up to ~5 lakh "
-     "independent mechanics (industry estimates). Benchmark: Castrol India Fast Scan, 1.5 lakh mechanics and retailers enrolled (Castrol, 2019). "
-     "Insights: Eurogrip mechanic brand-track (case brief).", size=7.5, color=MUTED, spacing=1.0)
+# bottom: budget | proof | rollout
+by = I(4.9); bh = I(1.98)
+bw1 = I(3.05); bw2 = I(2.55); bw3 = RW - bw1 - bw2 - I(0.3)
+# budget
+box(s, RX, by, bw1, bh, fill=CARD, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.06)
+text(s, RX + I(0.18), by + I(0.12), bw1 - I(0.3), I(0.3), "Where the ₹10 cr goes", size=12.5, bold=True, color=NAVY)
+bud = [("Starter kits (40k × ₹1,200)", 4.8, NAVY), ("Tool credits, paid per tyre", 2.5, YEL),
+       ("Dealer-led fitter meets", 1.2, "5B7BA6"), ("WhatsApp bot, QR & data", 1.0, "9DB2CF"), ("Certification & events", 0.5, "C9D3E1")]
+bx = RX + I(0.18); barw = bw1 - I(0.36); yy = by + I(0.5)
+acc = 0
+for lbl, v, c in bud:
+    seg = box(s, bx + int(barw * acc / 10), yy, int(barw * v / 10), I(0.2), fill=c); acc += v
+yy += I(0.32)
+for lbl, v, c in bud:
+    box(s, bx, yy + I(0.06), I(0.13), I(0.13), fill=c)
+    text(s, bx + I(0.2), yy, I(2.1), I(0.25), lbl, size=10.5, color=INK, margin=0)
+    text(s, bx + barw - I(0.6), yy, I(0.6), I(0.25), f"₹{v:.1f} cr", size=10.5, bold=True, color=NAVY, align=PP_ALIGN.RIGHT, margin=0)
+    yy += I(0.215)
+# proof / KPIs
+x2 = RX + bw1 + I(0.15)
+box(s, x2, by, bw2, bh, fill=CARD, line=LINE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.06)
+text(s, x2 + I(0.18), by + I(0.12), bw2 - I(0.3), I(0.3), "How we'll know it works", size=12.5, bold=True, color=NAVY)
+kp = ["Active scanners per month", "Non-stockist → stockist", "Cost per extra tyre sold", "Mechanics recommending"]
+yy = by + I(0.52)
+for k in kp:
+    box(s, x2 + I(0.2), yy + I(0.08), I(0.1), I(0.1), fill=YEL, shape=MSO_SHAPE.OVAL)
+    text(s, x2 + I(0.4), yy, bw2 - I(0.55), I(0.33), k, size=11, color=INK, margin=0)
+    yy += I(0.36)
+# rollout
+x3 = x2 + bw2 + I(0.15)
+box(s, x3, by, bw3, bh, fill=NAVY, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.06)
+text(s, x3 + I(0.2), by + I(0.12), bw3 - I(0.3), I(0.3), "Rollout", size=12.5, bold=True, color=YEL)
+ro = [("Pilot · H1", "3 states · 5k mechanics"), ("Scale · H2", "40k · top 200 towns"), ("National · Y3", "1.5 lakh (Castrol-scale)")]
+yy = by + I(0.52)
+for t, b in ro:
+    box(s, x3 + I(0.22), yy + I(0.07), I(0.14), I(0.14), fill=YEL, shape=MSO_SHAPE.OVAL)
+    text(s, x3 + I(0.46), yy, bw3 - I(0.6), I(0.45), [[(t + "  ", {"bold": True, "color": "FFFFFF", "size": 11})], [(b, {"color": "C8D3E3", "size": 10.5})]],
+         spacing=1.0, margin=0)
+    yy += I(0.47)
 
-out = os.path.join(os.path.dirname(__file__), "Eurogrip_PitCrew_ExecSummary.pptx")
-prs.save(out); print(out)
+text(s, RX, I(7.0), RW, I(0.4),
+     "Basis: TVS Srichakra FY26 operating revenue ≈ ₹3,390 cr (sum of quarterly results). Domestic 2W replacement assumed ~40%, "
+     "so 1.5–2% = ₹20–27 cr. Universe: ~1.15 lakh motorcycle repair shops (Ken Research) up to ~5 lakh mechanics (industry estimates). "
+     "Castrol India Fast Scan: 1.5 lakh mechanics and retailers (Castrol, 2019).", size=8, color=MUTED, spacing=1.0, margin=0)
+
+out = os.path.join(HERE, "Eurogrip_PitCrew_ExecSummary.pptx"); prs.save(out); print(out)
