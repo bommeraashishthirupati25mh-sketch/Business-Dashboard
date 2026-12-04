@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page{size:A4;margin:22mm 22mm 20mm}
+body{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:1.5;color:#111}
+.front{border:1px solid #111;padding:3mm 5mm;margin-bottom:6mm;line-height:1.4}
+h1{font-size:18pt;line-height:1.25;margin:0 0 1mm}
+.sub{font-style:italic;margin:0 0 4mm;color:#333}
+h2{font-size:13pt;margin:5mm 0 1mm;break-after:avoid;page-break-after:avoid}
+p{margin:0 0 3mm;text-align:justify}
+table{border-collapse:collapse;width:100%;font-size:10.5pt;line-height:1.3;margin:2mm 0 1mm;page-break-inside:avoid}
+th{background:#1f2f4a;color:#fff;padding:2mm;text-align:left}
+td{border:1px solid #bbb;padding:2mm;vertical-align:top}
+.cap{font-size:10pt;color:#444;margin-bottom:4mm}
+.box{border-left:0;background:#eef2f7;padding:3mm 4mm;margin:2mm 0 4mm;font-size:11.5pt;line-height:1.4;page-break-inside:avoid}
+.refs{font-size:10.5pt;line-height:1.35}
+.refs li{margin-bottom:1.5mm}
+</style></head><body>
+<div class="front"><b>Name:</b> Ashish Bommera &nbsp;|&nbsp; <b>Institute:</b> ICFAI Business School (MBA)<br>
+<b>Problem statement:</b> Why Stock Is Back in Fashion: What Companies Learned About Keeping a Buffer</div>
+<h1>From Just-in-Time to Just-in-Case, and Then to Just-Enough</h1>
+<p class="sub">Why inventory is back in fashion, and how to hold the right buffer rather than simply more of it</p>
+
+<p>For three decades, operations managers were taught a simple rule: inventory is waste. Lean manufacturing treated stock as a place where problems hide, and just-in-time (JIT) became the default model from automobiles to apparel. The rule worked, because supply was predictable, lead times were short and shipping was cheap. A run of shocks has since rewritten that rule. A pandemic, a global chip shortage, war-driven shipping diversions and heavy dependence on single countries for critical inputs have changed the cost of being caught short. Stock is back. The real lesson of the last five years, though, is not "hold more". It is "hold the <i>right</i> buffer, in the right place, for the right risk".</p>
+
+<h2>1. The evidence: buffers decided who kept running</h2>
+<p>The clearest proof comes from the company that made JIT famous. After the 2011 Tōhoku earthquake cut its supply chains, Toyota found that more than 1,200 parts and materials could be affected, and drew up a list of about 500 priority items needing secure supply. Its business continuity plan then required suppliers to hold two to six months of certain semiconductors, depending on lead time. When the chip shortage hit in 2020–21 and forced Volkswagen, General Motors, Ford and others to slow or halt production, Toyota was, in Reuters' words, "largely unscathed" for months (Reuters, 2021a). It did eventually cut output in late 2021 as the shortage spread, but it was the last major automaker to do so (Reuters, 2021b). JIT's inventor survived the crisis by deliberately breaking its own rule, for a carefully chosen set of parts.</p>
+<p>Logistics shocks tell the same story. After attacks on shipping in the Red Sea from late 2023, Indian exporters reported that about 95% of vessels were rerouted around the Cape of Good Hope. That added 14–20 days to voyages, and the cost of a container from India to Europe rose from about $600 to $1,500 (Reuters, 2024). A firm running two weeks of cover on imported inputs suddenly faced three weeks of extra transit before a single new delay.</p>
+<p>Dependence on one source country is the third pressure. India's own government has listed active pharmaceutical ingredients for which China supplied 70% or more of imports in FY2023-24 and FY2024-25 (PIB, n.d.). A US government report cited in Indian media estimated that about 87% of India's imported antibiotic ingredients by value come from China (The Hindu BusinessLine, n.d.). For drugs that patients cannot go without, a stock-out is not a lost sale; it is a public-health problem.</p>
+
+<p>These three cases share a pattern. In each, the disruption did not create a new risk. It exposed one that efficient supply chains had quietly priced at zero: long, single-threaded lead times for inputs without substitutes. The firms that suffered most were not careless. They had optimised for a world of short, reliable lead times, and their inventory policies had never been asked what a missing part would really cost when that world changed.</p>
+<h2>2. Why the maths of lean changed</h2>
+<p>Buffers came back because the inputs to the classic formulas changed. Safety stock is roughly <i>z × σ × √L</i>: the service factor, multiplied by demand variability and the square root of lead time. If transit stretches from 30 to 50 days, the buffer needed for the <i>same</i> service level rises by √(50/30), about 29%, even if nothing else changes. When lead times also become more variable, the requirement rises again.</p>
+<p>The second change is the cost of being short. The newsvendor model sets the optimal service level at the critical ratio: the cost of a shortage divided by the cost of a shortage plus the cost of excess. When a missing part stops an entire production line, or an emergency purchase costs half as much again as the planned price, that ratio climbs sharply.</p>
+<div class="box"><b>A worked illustration.</b> Suppose a raw material costs ₹17,000/kg on the annual contract but ₹26,000/kg in an emergency, and carrying it for a year costs 15% (interest plus storage and loss). Then the cost of being short is ₹9,000/kg, the cost of excess is ₹2,550/kg, and the critical ratio is 9,000 ÷ 11,550 = 0.78. The firm should plan to cover demand about 78% of the time, which means a deliberate safety stock of roughly 0.77 standard deviations above the forecast. "Last year plus 10%" is not a strategy. A priced buffer is.</div>
+
+<h2>3. But buffers are not free, and "more" fails too</h2>
+<p>Just-in-case has its own failure mode. In mid-2022, retailers that had over-ordered during the shortages were left with excess stock as demand shifted. Target, for example, announced it would cancel orders and mark down surplus inventory, at a significant cost to its margins (Target Corporation, 2022). Stock ties up working capital, hides quality problems, risks obsolescence, and amplifies the bullwhip effect when every tier pads its orders at once. Blanket stockpiling simply moves risk from the supply side to the balance sheet.</p>
+
+<h2>4. The answer: "just-enough" buffers, designed by segment</h2>
+<p>The firms that handled recent shocks well did not raise inventory everywhere. They segmented. A practical way to do this is to score each item on three questions and buffer only where all three point the same way:</p>
+<table>
+<tr><th>Item profile</th><th>Supply risk</th><th>Impact of a shortage</th><th>Best response</th></tr>
+<tr><td><b>Strategic buffer</b> (e.g. chips for cars, critical APIs)</td><td>High: long or volatile lead time, single source or single country</td><td>Line-stopper or patient-critical; no substitute</td><td>Hold weeks to months of stock, ideally paid for and held by suppliers, as Toyota does</td></tr>
+<tr><td><b>Flexible supply</b></td><td>High</td><td>Low: substitutes exist</td><td>Approve alternate grades or suppliers instead of stockpiling</td></tr>
+<tr><td><b>Dynamic buffer</b></td><td>Medium: risk rises and falls with events</td><td>High</td><td>Safety stock that moves with lead-time signals (freight routes, port congestion)</td></tr>
+<tr><td><b>Lean</b></td><td>Low: short, reliable lead time</td><td>Low</td><td>Keep JIT. Every rupee here is waste</td></tr>
+</table>
+<div class="cap">Table 1: A just-enough buffer matrix (author's framework, drawing on the segmentation logic in demand-driven planning; Ptak &amp; Smith, 2016).</div>
+<p>Two further design choices separate smart buffers from expensive ones. The first is <b>where</b> to hold stock. A buffer of a common raw material or intermediate serves many finished products, so it protects more revenue per rupee than finished-goods stock. Demand-driven planning calls these strategic decoupling points (Ptak &amp; Smith, 2016). The second is <b>who</b> pays for it. Toyota's arrangement is instructive: suppliers hold the stock, and Toyota funds it by returning part of the annual cost reductions it would otherwise demand (Reuters, 2021a). Shared or consignment buffers keep the protection without crushing the buyer's working capital.</p>
+
+<h2>5. A five-step playbook for Indian firms</h2>
+<p><b>1. Map the critical few.</b> Like Toyota's list of 500 items, identify the parts and inputs whose absence would stop operations, and their true sources down to the second tier.</p>
+<p><b>2. Price a stock-out honestly.</b> Include lost contribution, expediting, penalties and customer churn, not just the item's cost. The critical ratio follows directly.</p>
+<p><b>3. Make safety stock dynamic.</b> Link buffer targets to live lead-time signals. When a shipping route lengthens by two weeks, buffers should rise automatically, and fall again when it normalises.</p>
+<p><b>4. Share the buffer.</b> Use vendor-managed or consignment inventory, so suppliers hold the stock close to the point of use.</p>
+<p><b>5. Review, release, repeat.</b> Buffers built for a crisis become waste once the risk passes. A quarterly review keeps "just-in-case" from turning into "just-in-storage".</p>
+
+<h2>Conclusion</h2>
+<p>Stock is back in fashion, but not as it was before lean. The lesson of the chip shortage, the Red Sea diversions and India's dependence on imported ingredients is that resilience is an engineering decision, not a stockpile. Firms that price their shortages, segment their items and place the right buffer at the right point will keep running through the next shock without paying for inventory they never needed. The future is neither just-in-time nor just-in-case. It is <i>just-enough</i>, by design.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>PIB (n.d.). <i>APIs Imports from China</i> (press release, PRID 2237414). Press Information Bureau, Government of India.</li>
+<li>Ptak, C., &amp; Smith, C. (2016). <i>Demand Driven Material Requirements Planning (DDMRP)</i>. Industrial Press.</li>
+<li>Reuters (2021a, 9 March). <i>Insight: How Toyota thrives when the chips are down.</i></li>
+<li>Reuters (2021b, 19 August). <i>Toyota slashes September output amid chip crunch, COVID resurgence.</i></li>
+<li>Reuters (2024, 15 January). <i>Indian exporters face rising costs after Houthi Red Sea attacks.</i></li>
+<li>Target Corporation (2022, 7 June). <i>Target updates its second quarter operating margin outlook</i> (press release on cancelling orders and marking down excess inventory).</li>
+<li>The Hindu BusinessLine (n.d.). <i>US flags India's dependence on China for 87% of imported antibiotic ingredients.</i></li>
+</ol>
+</body></html>
