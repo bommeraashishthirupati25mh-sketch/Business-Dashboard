@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "channel": "CA & tax-adviser partners",
+   "high_intent": 30000,
+   "downloads": 54299,
+   "budget_l": 20,
+   "cost_per_hi": 67,
+   "s1": 0.85,
+   "s2": 0.65
+  },
+  {
+   "channel": "Corporate financial-wellness sessions",
+   "high_intent": 15000,
+   "downloads": 37500,
+   "budget_l": 15,
+   "cost_per_hi": 100,
+   "s1": 0.8,
+   "s2": 0.5
+  },
+  {
+   "channel": "Content, SEO & NRI/alumni communities",
+   "high_intent": 15000,
+   "downloads": 47619,
+   "budget_l": 10,
+   "cost_per_hi": 67,
+   "s1": 0.7,
+   "s2": 0.45
+  },
+  {
+   "channel": "Intent-based search & retargeting ads",
+   "high_intent": 10000,
+   "downloads": 38462,
+   "budget_l": 25,
+   "cost_per_hi": 250,
+   "s1": 0.65,
+   "s2": 0.4
+  }
+ ],
+ "k": 0.3,
+ "seed_total": 70000,
+ "viral": 30000,
+ "total": 100000,
+ "ref_cost_l": 15.0,
+ "cash_l": 85.0,
+ "blended_cpi": 85,
+ "downloads_needed": 227880
+}
