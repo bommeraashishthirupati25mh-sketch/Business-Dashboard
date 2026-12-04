@@ -1,0 +1,250 @@
+{
+ "forecast": {
+  "annual_hist": [
+   2077.0,
+   2188.0,
+   2432.0,
+   2585.0
+  ],
+  "trend_slope": 176.8,
+  "fy27": 2762,
+  "fy28": 2939,
+  "cagr": 7.57,
+  "seasonal_share": [
+   21.1,
+   16.1,
+   40.2,
+   22.6
+  ],
+  "fy27_q": [
+   584,
+   445,
+   1110,
+   623
+  ],
+  "fy28_q1": 621
+ },
+ "fibre": {
+  "se_cover": 2800,
+  "mean_kg": 700.0,
+  "sd_kg": 84.0,
+  "cu": 9000,
+  "co": 2550.0,
+  "critical_ratio": 0.779,
+  "z": 0.77,
+  "target_kg": 765,
+  "buy_kg": 705,
+  "safety_kg": 65,
+  "spend_lakh": 119.8,
+  "rule_of_thumb_kg": 711,
+  "fill_prob": 77.9
+ },
+ "unit": {
+  "fibre": 4250.0,
+  "spin_hand": 7750.0,
+  "spin_mach": 625.0,
+  "weave": 1200.0,
+  "finish": 788,
+  "cost_gi": 13988,
+  "cost_mc": 6862,
+  "margin_gi_at_15k": 6.8,
+  "margin_mc_at_15k": 54.2,
+  "price_gi_30": 20000.0,
+  "price_mc_30": 9800.0,
+  "sozni_border_cost": 19400,
+  "sozni_jaal_cost": 56000,
+  "sozni_border_margin": 35.3,
+  "sozni_jaal_margin": 41.1
+ },
+ "spinning": {
+  "hand_yarn_kg": 207.2,
+  "spinners_traditional": 259,
+  "spinners_pedal": 166,
+  "wheel_capex_lakh": 11.6
+ },
+ "karkhana": {
+  "demand": [
+   584,
+   445,
+   1110,
+   623
+  ],
+  "plan": [
+   {
+    "W": 28,
+    "H": 0,
+    "F": 0,
+    "R": 504,
+    "O": 0,
+    "S": 0,
+    "I": 60,
+    "D": 584
+   },
+   {
+    "W": 41,
+    "H": 13,
+    "F": 0,
+    "R": 738,
+    "O": 0,
+    "S": 0,
+    "I": 353,
+    "D": 445
+   },
+   {
+    "W": 42,
+    "H": 1,
+    "F": 0,
+    "R": 756,
+    "O": 1,
+    "S": 0,
+    "I": 0,
+    "D": 1110
+   },
+   {
+    "W": 42,
+    "H": 0,
+    "F": 0,
+    "R": 756,
+    "O": 7,
+    "S": 0,
+    "I": 140,
+    "D": 623
+   }
+  ],
+  "cost": 3610300,
+  "cost_lakh": 36.1,
+  "status_quo_28_cost_lakh": 37.55,
+  "status_quo_rows": [
+   {
+    "W": 28,
+    "R": 444,
+    "O": 0,
+    "S": 0,
+    "I": 0,
+    "lost": 0
+   },
+   {
+    "W": 28,
+    "R": 445,
+    "O": 0,
+    "S": 0,
+    "I": 0,
+    "lost": 0
+   },
+   {
+    "W": 28,
+    "R": 504,
+    "O": 84,
+    "S": 250,
+    "I": -272,
+    "lost": 272
+   },
+   {
+    "W": 28,
+    "R": 504,
+    "O": 84,
+    "S": 250,
+    "I": -57,
+    "lost": 197
+   }
+  ]
+ },
+ "sozni": {
+  "days_per_shawl": 55.1,
+  "total_artisan_days": 19840,
+  "level_artisans": 76,
+  "level_rows": [
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 58.3
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 76.7
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 97.0
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 119.4
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 141.7
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 152.0
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 132.4
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 97.7
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 68.0
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 48.4
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 33.7
+   },
+   {
+    "art": 76,
+    "made": 30.3,
+    "inv": 44.1
+   }
+  ],
+  "level_hold_cost_lakh": 4.42,
+  "peak_inv": 152,
+  "chase_artisans": [
+   31,
+   26,
+   21,
+   21,
+   51,
+   126,
+   163,
+   151,
+   126,
+   113,
+   51,
+   31
+  ],
+  "chase_feasible": true,
+  "artisan_pool": 80,
+  "utilisation": 95,
+  "jaal_start_by": "June",
+  "oct_feb_share": 75
+ },
+ "cts": {
+  "total_cr": 3.58,
+  "per_se_plain": 9223,
+  "revenue_cr": 5.88,
+  "dec_lost_se": 235,
+  "contrib_per_se": 7200,
+  "dec_lost_lakh": 16.9,
+  "premium_per_kg": 9000,
+  "emergency_premium_pct": 53
+ }
+}
