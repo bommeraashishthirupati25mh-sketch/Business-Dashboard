@@ -1,0 +1,173 @@
+{
+ "mix": {
+  "Custom errands (B2C)": 0.35,
+  "Partner-store grocery": 0.4,
+  "Dunzo for Business (B2B)": 0.25
+ },
+ "rev": {
+  "Custom errands (B2C)": 79,
+  "Partner-store grocery": 85,
+  "Dunzo for Business (B2B)": 55
+ },
+ "rider": {
+  "Custom errands (B2C)": 48,
+  "Partner-store grocery": 48,
+  "Dunzo for Business (B2B)": 30
+ },
+ "contrib": {
+  "Custom errands (B2C)": 21,
+  "Partner-store grocery": 27,
+  "Dunzo for Business (B2B)": 15
+ },
+ "wavg": 21.9,
+ "fixed_cr": 4.0,
+ "be_orders_day": 60883,
+ "be_month": 15,
+ "cum_burn_cr": 26,
+ "rows": [
+  {
+   "m": 1,
+   "orders_day": 20000,
+   "contrib": 9.2,
+   "ebitda_cr": -3.45
+  },
+  {
+   "m": 2,
+   "orders_day": 23043,
+   "contrib": 10.3,
+   "ebitda_cr": -3.29
+  },
+  {
+   "m": 3,
+   "orders_day": 26087,
+   "contrib": 11.5,
+   "ebitda_cr": -3.1
+  },
+  {
+   "m": 4,
+   "orders_day": 29130,
+   "contrib": 12.6,
+   "ebitda_cr": -2.9
+  },
+  {
+   "m": 5,
+   "orders_day": 32174,
+   "contrib": 13.8,
+   "ebitda_cr": -2.67
+  },
+  {
+   "m": 6,
+   "orders_day": 35217,
+   "contrib": 14.9,
+   "ebitda_cr": -2.42
+  },
+  {
+   "m": 7,
+   "orders_day": 38261,
+   "contrib": 16.1,
+   "ebitda_cr": -2.15
+  },
+  {
+   "m": 8,
+   "orders_day": 41304,
+   "contrib": 17.3,
+   "ebitda_cr": -1.86
+  },
+  {
+   "m": 9,
+   "orders_day": 44348,
+   "contrib": 18.4,
+   "ebitda_cr": -1.55
+  },
+  {
+   "m": 10,
+   "orders_day": 47391,
+   "contrib": 19.6,
+   "ebitda_cr": -1.22
+  },
+  {
+   "m": 11,
+   "orders_day": 50435,
+   "contrib": 20.7,
+   "ebitda_cr": -0.86
+  },
+  {
+   "m": 12,
+   "orders_day": 53478,
+   "contrib": 21.9,
+   "ebitda_cr": -0.49
+  },
+  {
+   "m": 13,
+   "orders_day": 56522,
+   "contrib": 21.9,
+   "ebitda_cr": -0.29
+  },
+  {
+   "m": 14,
+   "orders_day": 59565,
+   "contrib": 21.9,
+   "ebitda_cr": -0.09
+  },
+  {
+   "m": 15,
+   "orders_day": 62609,
+   "contrib": 21.9,
+   "ebitda_cr": 0.11
+  },
+  {
+   "m": 16,
+   "orders_day": 65652,
+   "contrib": 21.9,
+   "ebitda_cr": 0.31
+  },
+  {
+   "m": 17,
+   "orders_day": 68696,
+   "contrib": 21.9,
+   "ebitda_cr": 0.51
+  },
+  {
+   "m": 18,
+   "orders_day": 71739,
+   "contrib": 21.9,
+   "ebitda_cr": 0.71
+  },
+  {
+   "m": 19,
+   "orders_day": 74783,
+   "contrib": 21.9,
+   "ebitda_cr": 0.91
+  },
+  {
+   "m": 20,
+   "orders_day": 77826,
+   "contrib": 21.9,
+   "ebitda_cr": 1.11
+  },
+  {
+   "m": 21,
+   "orders_day": 80870,
+   "contrib": 21.9,
+   "ebitda_cr": 1.31
+  },
+  {
+   "m": 22,
+   "orders_day": 83913,
+   "contrib": 21.9,
+   "ebitda_cr": 1.51
+  },
+  {
+   "m": 23,
+   "orders_day": 86957,
+   "contrib": 21.9,
+   "ebitda_cr": 1.71
+  },
+  {
+   "m": 24,
+   "orders_day": 90000,
+   "contrib": 21.9,
+   "ebitda_cr": 1.91
+  }
+ ]
+}
